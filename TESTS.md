@@ -49,12 +49,13 @@
 | C9 | 宿主 tooltip 还原 | 给叶子预置 `title="host-tip"`，翻译后按 `Alt+T` | 还原后 `title` 回到 `host-tip`（不是 `null`）；原本无 `title` 的叶子还原后仍无 |
 | C10 | 缓存与记录有界 | 连续灌 8000 段不重复文本 | `state.cache.size` 不超过 `CACHE_LIMIT`；已 detach 的行被 `pruneState()` 回收，`records`/`pings` 不随行数线性增长 |
 
-## D. 真实页面（headless Chrome + `stt-fixture2.js`）
+## D. 真实页面（headless Chrome + `tmpscripts/stt-dom-test.mjs`，页面脚本 `tmpscripts/stt-page.js`）
 
 | # | 项目 | 通过标准 |
 | --- | --- | --- |
 | D1 | 页面加载无异常 | Console 无 exception |
-| D2 | 行内就地翻译 | `data-shimmer-text` 变为中文，原英文仍在 tooltip |
+| D2 | 行内就地翻译 | 正文文本节点变为中文；运行中的行其 `data-shimmer-text` 副本同为中文；原英文仍在 tooltip |
+| D2b | 宿主回写后重新套用 | 把正文文本节点改回英文后，译文在重新套用（不依赖 160 ms 扫描）内恢复 |
 | D3 | 行尾按钮注入 | 有未翻内容时出现，全翻完消失 |
 | D4 | 点击经 document 代理生效 | 按钮重渲染后点击仍然触发（fixture 每次点击都重建按钮亦有效） |
 | D5 | 按钮不触发展开 | `__toggles` 计数为 0 |
